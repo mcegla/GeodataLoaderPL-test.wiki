@@ -10,14 +10,17 @@
 ### 2.1. Elementy interfejsu z opisem
 
 Okno gry z widocznymi elementami modyfikacji w grze
+
 ![UI in game](https://imgur.com/wedTOcL)
 
 Okno gry z widocznymi elementami modyfikacji w edytorze map
+
 ![UI in map editor](https://imgur.com/3Omd2AO)
 
 W obu przypadkach w górnej części UI, na lewo od "ćwierkacza" widać szary globus. Jest to przycisk umożliwiający pokazywanie i chowanie głównego okna ustawień. W przypadku głównego okna modyfikacji w edytorze map, przyciski mogą nie wyświetlać się odpowiednio, co widać też na screenie.
 
 Główne okno modyfikacji
+
 ![Main UI window](https://imgur.com/x4ljr1R)
 
 1. Współrzędna X w układzie odniesienia BDOT10k / NMT - PUWG92
