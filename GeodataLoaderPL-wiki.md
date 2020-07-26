@@ -77,9 +77,11 @@ Dla NMT - "DEM imported":
 
 [[/img/loadingNMTF7.png|Loading NMT log]]
 
-Dla BDOT10k - "TDB loaded" (w tym przypadku przy przekroczonej ilości obiektów typu prop wcześniej pojawia się też na czerwono ilość obiektów których nie udało się wczytać), oraz podsumowanie wczytanych danych:
+Dla BDOT10k - "TDB loaded" (w tym przypadku, przy przekroczonej ilości obiektów typu prop, wcześniej pojawia się też na czerwono ilość obiektów których nie udało się wczytać), oraz podsumowanie wczytanych danych:
 
 [[/img/loadingBDOTF7.png|Loading BDOT log]]
+
+//pozwolę sobie pominąć milczeniem komentarze, które przeoczyłem przy wrzucaniu wersji na steama -> [to do]
 
 
 ## 3. Dostosowywanie importowanych z BDOT10k obiektów
