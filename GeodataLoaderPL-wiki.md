@@ -9,7 +9,26 @@
 
 ### 2.1. Elementy interfejsu z opisem
 
-<screen lub 2 + opis>
+Okno gry z widocznymi elementami modyfikacji w grze
+![UI in game](https://imgur.com/wedTOcL)
+
+Okno gry z widocznymi elementami modyfikacji w edytorze map
+![UI in map editor](https://imgur.com/3Omd2AO)
+
+W obu przypadkach w górnej części UI, na lewo od "ćwierkacza" widać szary globus. Jest to przycisk umożliwiający pokazywanie i chowanie głównego okna ustawień. W przypadku głównego okna modyfikacji w edytorze map, przyciski mogą nie wyświetlać się odpowiednio, co widać też na screenie.
+
+Główne okno modyfikacji
+![Main UI window](https://imgur.com/x4ljr1R)
+
+1. Współrzędna X w układzie odniesienia BDOT10k / NMT - PUWG92
+2. Współrzędna Y w układzie odniesienia BDOT10k / NMT - PUWG92
+3. Przycisk włączający / wyłączający wykorzystanie BDOT10k
+4. Kontrolka umożliwiająca zmianę wielkości importowanego z BDOT10k obszaru (zaczynając od centrum obszaru gry)
+5. Pole tekstowe umożliwiające wprowadzenie ścieżki do folderu z danymi BDOT10k
+6. Przycisk włączający / wyłączający wykorzystanie NMT w Arc/INFO ASCII GRID
+7. Pole tekstowe umożliwiające wprowadzenie ścieżki do folderu z danymi NMT
+8. Przycisk umożliwiający import BDOT10k
+9. Przycisk umożliwiający import NMT 
 
 ### 2.2. Instrukcja
 
