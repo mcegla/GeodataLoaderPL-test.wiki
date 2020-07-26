@@ -11,7 +11,7 @@
 
 Okno gry z widocznymi elementami modyfikacji w grze
 
-
+[[/img/UIgame.png|UI in game]]
 
 Okno gry z widocznymi elementami modyfikacji w edytorze map
 
