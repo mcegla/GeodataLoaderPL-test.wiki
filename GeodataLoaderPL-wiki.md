@@ -73,11 +73,11 @@ Po uzupełnieniu niezbędnych pól należy wcisnąć przycisk (lub przyciski; pk
 
 Na koniec każdego z (max) dwóch etapów w logu gry (klawisz F7) powinna pokazać się informacja z krótkim podsumowaniem:
 
-Dla NMT:
+Dla NMT - "DEM imported":
 
 [[/img/loadingNMTF7.png|Loading NMT log]]
 
-Dla BDOT10k przy przekroczonej ilości obiektów typu prop (wspomniane wcześniej płoty):
+Dla BDOT10k - "TDB loaded" (w tym przypadku przy przekroczonej ilości obiektów typu prop wcześniej pojawia się też na czerwono ilość obiektów których nie udało się wczytać), oraz podsumowanie wczytanych danych:
 
 [[/img/loadingBDOTF7.png|Loading BDOT log]]
 
