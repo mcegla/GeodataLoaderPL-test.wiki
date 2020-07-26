@@ -13,6 +13,9 @@ Okno gry z widocznymi elementami modyfikacji w grze
 
 ![UI in game](https://imgur.com/wedTOcL)
 
+![](https://imgur.com/wedTOcL)
+
+
 Okno gry z widocznymi elementami modyfikacji w edytorze map
 
 ![UI in map editor](https://imgur.com/3Omd2AO)
