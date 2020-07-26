@@ -1,6 +1,3 @@
-# GeodataLoaderPL [test] wiki
-
-
 ## 1. Wykorzystane dane i jak je pozyskać [to do]
 
 ### 1.1. BDOT10k [to do]
