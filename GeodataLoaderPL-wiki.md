@@ -17,7 +17,7 @@ Okno gry z widocznymi elementami modyfikacji (w edytorze map)
 
 [[/img/UImapeditor.png|UI in map editor]]
 
-W obu przypadkach w górnej części UI, na lewo od "ćwierkacza" widać szary globus oraz główne okno modyfikacji (widoczne poniżej przycisku). W edytorze map przyciski głównego okna modyfikacji mogą nie wyświetlać się odpowiednio, co widać też na screenie.
+W obu przypadkach w górnej części UI, na lewo od "ćwierkacza" widać szary globus oraz główne okno modyfikacji (widoczne poniżej przycisku). W edytorze map przyciski głównego okna modyfikacji mogą niewyświetlać się odpowiednio, co widać też na screenie.
 
 Główne okno modyfikacji
 
@@ -81,7 +81,7 @@ Dla BDOT10k - "TDB loaded" (w tym przypadku, przy przekroczonej ilości obiektó
 
 [[/img/loadingBDOTF7.png|Loading BDOT log]]
 
-//pozwolę sobie pominąć milczeniem komentarze, które przeoczyłem przy wrzucaniu wersji na steama -> [to do]
+//pozwolę sobie pominąć milczeniem komentarze, które przeoczyłem przy wrzucaniu wersji na Steama -> [to do]
 
 
 ## 3. Dostosowywanie importowanych z BDOT10k obiektów
@@ -92,7 +92,7 @@ Obecnie część obiektów została zamieniona lub usunięta tak by modyfikacja 
 ### 3.1 Dostosowywanie importowanych modeli na przykładzie budynków z klasy BUBD(_A):
 
 By móc zmieniać obiekty wczytywane przez modyfikację, trzeba najpierw wygenerować plik z ustawieniami - uruchomić modyfikację.
-Plik z ustawieniami (GMLParserPL.json) powinnien pojawić się w folderze C:\Users\<UserName>\AppData\Local\Colossal Order\Cities_Skylines
+Plik z ustawieniami (GMLParserPL.json) powinien pojawić się w folderze C:\Users\<UserName>\AppData\Local\Colossal Order\Cities_Skylines
 Do jego edycji wystarczy nawet notatnik, ale polecam coś z formatowaniem plików .json np. https://jsonformatter.org/json-editor gdyż w notatniku wygląda to jakoś tak:
 
 
@@ -106,20 +106,21 @@ Jeżeli usuniemy którąś z nich nie będzie ona wczytywana do gry np. jeśli u
 [[/img/vivaldiJSON.png|JSON in vivaldi]]
 
 
-Kolejne elementy to różnego rodzaju słowniki obiektów. Wszystkie powinny wykonowywać się "od szczegółu do ogółu" tj. jeżeli translator znajdzie obiekt we wcześniejszym, dokładniejszym słowniku nie będzie już szukał w kolejnych.
-Klasa BUBD_A posiada 4 takie słownki dla swojego translatora.
+Kolejne elementy to różnego rodzaju słowniki obiektów. Wszystkie powinny wykonywać się "od szczegółu do ogółu" tj. jeżeli translator znajdzie obiekt we wcześniejszym, dokładniejszym słowniku nie będzie już szukał w kolejnych.
+Klasa BUBD_A posiada 4 takie słowniki dla swojego translatora.
 
 
-Pierwszy słownik "BUBD_A_IIPObj" pozwala na wczytanie obiektów po Identyfikatorze Informacji Przestrzennej (identyfikator ten powinnien być unikalny, można go sprawdzić wewnątrz bazy). 
+Pierwszy słownik "BUBD_A_IIPObj" pozwala na wczytanie obiektów po Identyfikatorze Informacji Przestrzennej (identyfikator ten powinien być unikalny, można go sprawdzić wewnątrz bazy). 
 
 [[/img/BUBD_A_IIP.png|BUBD_A_IIP]]
 
-Obecnie jest pusty jednak jeśli chcielibyśmy podmienić model konkretnego budynku może sie przydać.
-Dla przykładu jeśli chcielibyśmy zmienić model budnku o IIP = "272D6779-0D85-2027-E053-CA2BA8C0DDB4" na "L1 2x2 Detached06" wystarczy że uzupełnimy nawiasy w "BUBD_A_IIPObj":{} o odpowiedni fragment:
+Obecnie jest pusty jednak jeśli chcielibyśmy podmienić model konkretnego budynku może się przydać.
+Dla przykładu jeśli chcielibyśmy zmienić model budynku o IIP = "272D6779-0D85-2027-E053-CA2BA8C0DDB4" na "L1 2x2 Detached06" wystarczy że uzupełnimy nawiasy w "BUBD_A_IIPObj":{} o odpowiedni fragment:
 
 **"BUBD_A_IIPObj":{"272D6779-0D85-2027-E053-CA2BA8C0DDB4":"L1 2x2 Detached06"}**
 
-każdy kolejny, dodawany w ten sposób do słownika, budynek wystarczy wtedy oddzielić przecinkami: {...,"[IIP]":"[OBIEKT GRY]",...}
+każdy kolejny, dodawany w ten sposób do słownika, budynek wystarczy wtedy oddzielić przecinkami: 
+{...,"[IIP]":"[OBIEKT GRY]",...}
 
 
 Drugi i jednocześnie największy słownik, to słownik wielokluczowy który pozwala na wczytanie obiektów zgodnie z ich Funkcją Szczegółową, powierzchnią i ilością kondygnacji. 
@@ -146,7 +147,7 @@ W tym przypadku dla restauracji w grze przypisany będzie obiekt o nazwie "L1 2x
 
 
 Ostatni ze słowników pozwala wczytywać obiekty jedynie po atrybucie xkod BDOT10k (skrót nazwy klasy + numerek) 
-W tym przypadku (kalsy BUBD_A) jest to swego rodzaju zabezpieczenie, sprawia że budynki z tej klasy (BUBD_A) zawsze powinny się pojawić, nawet jeżeli przypisany obiekt ma być przez to nieodpowiedni.
+W tym przypadku (klasy BUBD_A) jest to swego rodzaju zabezpieczenie, sprawia że budynki z tej klasy (BUBD_A) zawsze powinny się pojawić, nawet jeżeli przypisany obiekt ma być przez to nieodpowiedni.
 
 [[/img/BUBD_A_Obj.png|BUBD_A_Obj]]
 
