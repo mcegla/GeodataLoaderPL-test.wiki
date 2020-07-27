@@ -120,11 +120,12 @@ Dla przykładu jeśli chcielibyśmy zmienić model budynku o IIP = "272D6779-0D8
 **"BUBD_A_IIPObj":{"272D6779-0D85-2027-E053-CA2BA8C0DDB4":"L1 2x2 Detached06"}**
 
 każdy kolejny, dodawany w ten sposób do słownika, budynek wystarczy wtedy oddzielić przecinkami: 
+
 {...,"[IIP]":"[OBIEKT GRY]",...}
 
 
 Drugi i jednocześnie największy słownik, to słownik wielokluczowy który pozwala na wczytanie obiektów zgodnie z ich Funkcją Szczegółową, powierzchnią i ilością kondygnacji. 
-Jeżeli w słowniku nie będzie obiektu o odpowiedniej ilości pięter lub o odpowiedniej powierzchni modyfikacja postara się przyporządkować najbliższy o odpowiedniej Funkcji Szczegółowej.
+Jeżeli w słowniku nie będzie obiektu o odpowiedniej ilości pięter lub o odpowiedniej powierzchni modyfikacja postara się przyporządkować najbliższy o odpowiedniej Funkcji Szczegółowej (zaczynając od powierzchni).
 
 [[/img/BUBD_A_MKD.png|BUBD_A_MKD]]
 
@@ -155,10 +156,13 @@ W tym przypadku (klasy BUBD_A) jest to swego rodzaju zabezpieczenie, sprawia że
 
 Przypisuje budynkom o kodzie BUBD20 obiekt "L3 1x1 Detached14". Przypisuje ten sam obiekt dla 20 pozostałych (BUBD01-21)
 
+Po edycji pliku należy go zapisać i podmienić pierwotny, wygenerowany przez modyfikację. Jeśli coś się popsuje, modyfikacja powinna wygenerować nowy plik jeżeli nie będzie go w folderze docelowym.
+W klasach mogą występować też inne słowniki, ale główny sposób edycji obiektów pozostaje niezmienny.
+
 
 ## 4. Opis wybranych komponentów i wyjaśnienia [to do]
 
 - obecnie wykorzystywane klasy bdot
-- obecny model?
+- obecny model
 - obracanie obiektów
 - inne
