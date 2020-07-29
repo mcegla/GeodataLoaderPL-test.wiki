@@ -4,7 +4,7 @@
 
 Czyli Baza Danych Obiektów Topograficznych o szczegółowości odpowiadającej mapie topograficznej w skali 1:10000.
 Najprościej można powiedzieć, że to baza danych dzięki której w Polsce powstają klasyczne mapy np. mapy turystyczne.
-Jej aktualność może być obecnie niezadowalajaca (w dużej części to nadal 2012-2013r.), ale obecnie (2020r.) jest powoli aktualizowana.
+Jej aktualność może być obecnie niezadowalająca (w dużej części to nadal 2012-2013r.), ale obecnie (2020r.) jest powoli aktualizowana.
 
 Jako, że jest to baza danych jej wygląd będzie zależał od tego jakie znaczki sobie dobierzemy, najczęściej jednak prezentowana jest w taki sposób (screen z geoportalu): 
 
@@ -15,6 +15,7 @@ Jak położyć swoje łapki na BDOT10k?
 [to do]
 
 Pliki .xml(gml) dla całego powiatu to max kilkaset MB.
+Pełny bardzo dokładny opis BDOT10k można znaleźć tu: https://isap.sejm.gov.pl/isap.nsf/download.xsp/WDU20112791642/O/D20111642-02.pdf
 
 ### 1.2. NMT w formacie Arc/INFO ASCII GRID
 
@@ -36,7 +37,8 @@ Jak położyć swoje łapki na NMT?
 
 Uwaga pliki .asc są dość duże, dla całego obszaru gry może to być nawet kilka GB.
 Jest to lekka przesada, jako że gra przez swoje ograniczenia nigdy nie wykorzysta go w pełni. 
-Wysokościowo nie jest tak źle bo 1/64m (1024m/2^16), ale samo oczko siatki NMT (GRID) ma 1m, zaś w grze to 16m.  
+Wysokościowo nie jest tak źle bo 1/64m (1024m/2^16, lepiej niż błąd średni danych), ale samo oczko siatki NMT (GRID) ma 1m, zaś w grze to 16m.
+Trochę więcej o NMT i formatach można dowiedzieć się tu: http://www.gugik.gov.pl/pzgik/zamow-dane/numeryczny-model-terenu  
 
 ## 2. Import danych
 
@@ -50,7 +52,7 @@ Okno gry z widocznymi elementami modyfikacji (w edytorze map)
 
 [[/img/UImapeditor.png|UI in map editor]]
 
-W obu przypadkach w górnej części UI, na lewo od "ćwierkacza" widać szary globus oraz główne okno modyfikacji (widoczne poniżej przycisku). W edytorze map przyciski głównego okna modyfikacji mogą niewyświetlać się odpowiednio, co widać też na screenie.
+W obu przypadkach w górnej części UI, na lewo od "ćwierkacza" widać szary globus oraz główne okno modyfikacji (widoczne poniżej przycisku). W edytorze map przyciski głównego okna modyfikacji mogą nie wyświetlać się odpowiednio, co widać też na screenie.
 
 Główne okno modyfikacji
 
@@ -110,7 +112,7 @@ Dla NMT - "DEM imported":
 
 [[/img/loadingNMTF7.png|Loading NMT log]]
 
-Dla BDOT10k - "TDB loaded" (w tym przypadku, przy przekroczonej ilości obiektów typu prop, wcześniej pojawia się też na czerwono ilość obiektów których nie udało się wczytać), oraz podsumowanie wczytywania danych:
+Dla BDOT10k - "TDB loaded" (w tym przypadku, przy przekroczonej ilości obiektów typu Prop/PropInfo, wcześniej pojawia się też na czerwono ilość obiektów których nie udało się wczytać), oraz podsumowanie wczytywania danych:
 
 [[/img/loadingBDOTF7.png|Loading BDOT log]]
 
@@ -126,7 +128,7 @@ Obecnie część obiektów została zamieniona lub usunięta tak by modyfikacja 
 ### 3.1 Dostosowywanie importowanych modeli na przykładzie budynków z klasy BUBD(_A):
 
 By móc zmieniać obiekty wczytywane przez modyfikację, trzeba najpierw wygenerować plik z ustawieniami - uruchomić modyfikację.
-Plik z ustawieniami (GMLParserPL.json) powinien pojawić się w folderze C:\Users\<UserName>\AppData\Local\Colossal Order\Cities_Skylines
+Plik z ustawieniami (GMLParserPL.json) powinien pojawić się w folderze 'C:\Users\<UserName>\AppData\Local\Colossal Order\Cities_Skylines'
 Do jego edycji wystarczy nawet notatnik, ale polecam coś z formatowaniem plików .json np. https://jsonformatter.org/json-editor gdyż w notatniku wygląda to jakoś tak:
 
 
@@ -242,8 +244,8 @@ BUHD_L_IIPObjSize_Prop - `"[Identyfikator Informacji Przestrzennej]":{"Item1":"[
 
 BUHD_L_ObjSize_Prop - `"[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
-Jeżeli nie korzystamy z obiektów sieciowych (Net/NetInfo) możemy użyć obiektów typu "Prop/PropInfo" i modyfiakcja postara siestworzyć z nich linię, jednakże by wszystko działało musimy podać długość takiego elementu.
-Ze względu na zastoswanie krotki (ang. tuple) struktura w pliku .json zawiera też informacje "Item1" i "Item2".
+Jeżeli nie korzystamy z obiektów sieciowych (Net/NetInfo) możemy użyć obiektów typu "Prop/PropInfo" i modyfikacja postara się stworzyć z nich linię, jednakże by wszystko działało musimy podać długość takiego elementu.
+Ze względu na zastosowanie krotki (ang. tuple) struktura w pliku .json zawiera też informacje "Item1" i "Item2".
 
 
 **BUIB_A**
@@ -822,7 +824,7 @@ Technicznie rozwiązane jest to w prosty sposób - modyfikacja na czas trwania p
 
 ### 4.3 Inne
 
-W obecnej wersji kilka elementów nie pozwala urzytkownikowi na zmiany.
+W obecnej wersji kilka elementów nie pozwala użytkownikowi na zmiany.
 Należą do nich np. oczka niektórych siatek, czy parametry Redukcji Douglas'a-Peucker'a
 W przyszłości (jeżeli będzie taka konieczność) możliwe będzie przekazanie parametrów do edycji.
 
