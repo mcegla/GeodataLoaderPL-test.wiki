@@ -2,33 +2,41 @@
 
 ### 1.1. BDOT10k
 
-Czyli Baza Danych Obiektów Topograficznych o szczegółowości odpowiadającej mapie w skali 1:100000.
+Czyli Baza Danych Obiektów Topograficznych o szczegółowości odpowiadającej mapie topograficznej w skali 1:10000.
 Najprościej można powiedzieć, że to baza danych dzięki której w Polsce powstają klasyczne mapy np. mapy turystyczne.
+Jej aktualność może być obecnie niezadowalajaca (w dużej części to nadal 2012-2013r.), ale obecnie (2020r.) jest powoli aktualizowana.
 
-Jako, że jest to baza danych jej wygląd będzie zależał od tego jakie znaczki sobie dobierzemy, najczęściej jednak prezentowana jest w taki sposób: 
+Jako, że jest to baza danych jej wygląd będzie zależał od tego jakie znaczki sobie dobierzemy, najczęściej jednak prezentowana jest w taki sposób (screen z geoportalu): 
 
-[to do]
+[[/img/BDOTgeoportal.png|BDOT10k screen from geoprotal.gov.pl]]
 
 Jak położyć swoje łapki na BDOT10k?
 
 [to do]
 
+Pliki .xml(gml) dla całego powiatu to max kilkaset MB.
+
 ### 1.2. NMT w formacie Arc/INFO ASCII GRID
 
 Czyli Numeryczny Model Terenu w ładnym tekstowo / obrazkowym formacie.
-NMT to najprościej mówiąc obrazek wycinka Ziemi na którym każdy piksel będzie miał kolor zależny od wysokość terenu w tym miejscu.
+Taki NMT (w formacie GRID) to najprościej mówiąc obrazek wycinka Ziemi, na którym każdy piksel będzie miał kolor zależny od wysokość terenu w tym miejscu.
+A trochę mniej prosto i bardziej ogólnie NMT to numeryczna, dyskretna reprezentacja wysokości powierzchni terenu wraz z algorytmem interpolacyjnym umożliwiającym odtworzenie jej kształtu. 
 
 W formie tekstowej prezentuje sie jakoś tak:
 
-[to do]
+[[/img/NMTprzyklad2.png|NMT notepad screen]]
 
 Zaś w obrazkowej:
 
+[[/img/NMTprzyklad.png|NMT screen]]
+
+Jak położyć swoje łapki na NMT?
+
 [to do]
 
-[to do] Więcej o wysokościach i arkuszach
-
-[to do] nie ma jak tanio pozyskać
+Uwaga pliki .asc są dość duże, dla całego obszaru gry może to być nawet kilka GB.
+Jest to lekka przesada, jako że gra przez swoje ograniczenia nigdy nie wykorzysta go w pełni. 
+Wysokościowo nie jest tak źle bo 1/64m (1024m/2^16), ale samo oczko siatki NMT (GRID) ma 1m, zaś w grze to 16m.  
 
 ## 2. Import danych
 
@@ -143,11 +151,11 @@ Pierwszy słownik "BUBD_A_IIPObj" pozwala na wczytanie obiektów po Identyfikato
 Obecnie jest pusty jednak jeśli chcielibyśmy podmienić model konkretnego budynku może się przydać.
 Dla przykładu jeśli chcielibyśmy zmienić model budynku o IIP = "272D6779-0D85-2027-E053-CA2BA8C0DDB4" na "L1 2x2 Detached06" wystarczy że uzupełnimy nawiasy w "BUBD_A_IIPObj":{} o odpowiedni fragment:
 
-**"BUBD_A_IIPObj":{"272D6779-0D85-2027-E053-CA2BA8C0DDB4":"L1 2x2 Detached06"}**
+**`"BUBD_A_IIPObj":{"272D6779-0D85-2027-E053-CA2BA8C0DDB4":"L1 2x2 Detached06"}`**
 
 każdy kolejny, dodawany w ten sposób do słownika, budynek wystarczy wtedy oddzielić przecinkami: 
 
-{...,"[IIP]":"[OBIEKT GRY]",...}
+`{...,"[IIP]":"[OBIEKT GRY]",...}`
 
 
 Drugi i jednocześnie największy słownik, to słownik wielokluczowy który pozwala na wczytanie obiektów zgodnie z ich Funkcją Szczegółową, powierzchnią i ilością kondygnacji. 
@@ -155,7 +163,7 @@ Jeżeli w słowniku nie będzie obiektu o odpowiedniej ilości pięter lub o odp
 
 [[/img/BUBD_A_MKD.png|BUBD_A_MKD]]
 
-**"BUBD_A_MKDObj":{"1110.Dj":{"64":{"1":"L1 1x1 Detached",...**
+**`"BUBD_A_MKDObj":{"1110.Dj":{"64":{"1":"L1 1x1 Detached",...`**
 
 [[/img/FunSz.png|Funkcja Szczegółowa Budynku]]
 
@@ -167,7 +175,7 @@ Trzeci ze słowników przyporządkowuje Funkcjom Szczegółowym niewykorzystanym
 
 [[/img/BUBD_A_Fun.png|BUBD_A_Fun]]
 
-**...,"1211.Rj":"L1 2x2 Shop02",...**
+**`...,"1211.Rj":"L1 2x2 Shop02",...`**
 
 [[/img/FunSz2.png|Funkcja Szczegółowa Budynku 2]]
 
@@ -179,7 +187,7 @@ W tym przypadku (klasy BUBD_A) jest to swego rodzaju zabezpieczenie, sprawia że
 
 [[/img/BUBD_A_Obj.png|BUBD_A_Obj]]
 
-**...,"BUBD20":"L3 1x1 Detached14",...**
+**`...,"BUBD20":"L3 1x1 Detached14",...`**
 
 Przypisuje budynkom o kodzie BUBD20 obiekt "L3 1x1 Detached14". Podsumowując przypisuje ten sam obiekt też dla 20 pozostałych (BUBD01-21)
 
@@ -200,13 +208,13 @@ Wczytuje jedynie obiekty gry typu "BuildingInfo"
 
 Słowniki:
 
-BUBD_A_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUBD_A_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUBD_A_MKDObj - słownik wielokluczowy w formacie "[Funkcja Szczegółowa Budynku]":{"[Powierzchnia Obiektu w Grze]":{"[Liczba Kondygnacji]":"[Obiekt Gry]"}}
+BUBD_A_MKDObj - słownik wielokluczowy w formacie `"[Funkcja Szczegółowa Budynku]":{"[Powierzchnia Obiektu w Grze]":{"[Liczba Kondygnacji]":"[Obiekt Gry]"}}`
 
-BUBD_A_FunObj - "[Funkcja Szczegółowa Budynku]":"[Obiekt Gry]"
+BUBD_A_FunObj - `"[Funkcja Szczegółowa Budynku]":"[Obiekt Gry]"`
 
-BUBD_A_Obj - "[xkod]":"[Obiekt Gry]"
+BUBD_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **BUCM_A**
@@ -215,9 +223,9 @@ Wczytuje jedynie obiekty gry typu "BuildingInfo"
 
 Słowniki:
 
-BUCM_A_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUCM_A_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUCM_A_Obj - "[xkod]":"[Obiekt Gry]"
+BUCM_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **BUHD_L**
@@ -226,13 +234,13 @@ Wczytuje obiekty gry typu "NetInfo" oraz "PropInfo"
 
 Słowniki:
 
-BUHD_L_IIPObj_Net - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUHD_L_IIPObj_Net - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUHD_L_Obj_Net - "[xkod]":"[Obiekt Gry]"
+BUHD_L_Obj_Net - `"[xkod]":"[Obiekt Gry]"`
 
-BUHD_L_IIPObjSize_Prop - "[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+BUHD_L_IIPObjSize_Prop - `"[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
-BUHD_L_ObjSize_Prop - "[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+BUHD_L_ObjSize_Prop - `"[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
 Jeżeli nie korzystamy z obiektów sieciowych (Net/NetInfo) możemy użyć obiektów typu "Prop/PropInfo" i modyfiakcja postara siestworzyć z nich linię, jednakże by wszystko działało musimy podać długość takiego elementu.
 Ze względu na zastoswanie krotki (ang. tuple) struktura w pliku .json zawiera też informacje "Item1" i "Item2".
@@ -244,13 +252,13 @@ Wczytuje obiekty gry typu "BuildingInfo" oraz "PropInfo"
 
 Słowniki:
 
-BUIB_A_IIPObj_Building - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUIB_A_IIPObj_Building - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUIB_A_Obj_Building - "[xkod]":"[Obiekt Gry]"
+BUIB_A_Obj_Building - `"[xkod]":"[Obiekt Gry]"`
 
-BUIB_A_IIPObj_Prop - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUIB_A_IIPObj_Prop - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUIB_A_Obj_Prop - "[xkod]":"[Obiekt Gry]"
+BUIB_A_Obj_Prop - `"[xkod]":"[Obiekt Gry]"`
 
 
 **BUIB_L**
@@ -259,13 +267,13 @@ Wczytuje obiekty gry typu "NetInfo" oraz "PropInfo"
 
 Słowniki:
 
-BUIB_L_IIPObj_Net - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUIB_L_IIPObj_Net - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUIB_L_Obj_Net - "[xkod]":"[Obiekt Gry]"
+BUIB_L_Obj_Net - `"[xkod]":"[Obiekt Gry]"`
 
-BUIB_L_IIPObjSize_Prop - "[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+BUIB_L_IIPObjSize_Prop - `"[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
-BUIB_L_ObjSize_Prop - "[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+BUIB_L_ObjSize_Prop - `"[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
 Opis struktury -> BUHD_L
 
@@ -276,11 +284,11 @@ Wczytuje jedynie obiekty gry typu "BuildingInfo"
 
 Słowniki:
 
-BUIT_A_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUIT_A_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUIT_A_MKDObj - słownik wielokluczowy w formacie "[xkod]":{"[Powierzchnia Obiektu w Grze]":"[Obiekt Gry]"}
+BUIT_A_MKDObj - słownik wielokluczowy w formacie `"[xkod]":{"[Powierzchnia Obiektu w Grze]":"[Obiekt Gry]"}`
 
-BUIT_A_Obj - "[xkod]":"[Obiekt Gry]"
+BUIT_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 W tym przypadku w słowniku wielokluczowym pominięto wysokość obiektu jako, że najczęściej występujące stacje benzynowe zazwyczaj są budynkami jednokondygnacyjnymi.
 
@@ -291,13 +299,13 @@ Wczytuje obiekty gry typu "BuildingInfo" oraz "PropInfo"
 
 Słowniki:
 
-BUIT_P_IIPObj_Building - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUIT_P_IIPObj_Building - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUIT_P_Obj_Building - "[xkod]":"[Obiekt Gry]"
+BUIT_P_Obj_Building - `"[xkod]":"[Obiekt Gry]"`
 
-BUIT_P_IIPObj_Prop - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUIT_P_IIPObj_Prop - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUIT_P_Obj_Prop - "[xkod]":"[Obiekt Gry]"
+BUIT_P_Obj_Prop - `"[xkod]":"[Obiekt Gry]"`
 
 
 **BUSP_A**
@@ -306,9 +314,9 @@ Wczytuje jedynie obiekty gry typu "BuildingInfo"
 
 Słowniki:
 
-BUSP_A_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUSP_A_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUSP_A_Obj - "[xkod]":"[Obiekt Gry]"
+BUSP_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **BUSP_L**
@@ -317,9 +325,9 @@ Wczytuje jedynie obiekty gry typu "NetInfo"
 
 Słowniki:
 
-BUSP_L_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUSP_L_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUSP_L_Obj - "[xkod]":"[Obiekt Gry]"
+BUSP_L_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **BUTR_L**
@@ -328,13 +336,13 @@ Wczytuje obiekty gry typu "NetInfo" oraz "PropInfo"
 
 Słowniki:
 
-BUTR_L_IIPObj_Net - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUTR_L_IIPObj_Net - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUTR_L_Obj_Net - "[xkod]":"[Obiekt Gry]"
+BUTR_L_Obj_Net - `"[xkod]":"[Obiekt Gry]"`
 
-BUTR_L_IIPObjSize_Prop - "[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+BUTR_L_IIPObjSize_Prop - `"[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
-BUTR_L_ObjSize_Prop - "[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+BUTR_L_ObjSize_Prop - `"[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
 Opis struktury -> BUHD_L
 
@@ -345,13 +353,13 @@ Wczytuje obiekty gry typu "BuildingInfo" oraz "PropInfo"
 
 Słowniki:
 
-BUTR_P_IIPObj_Building - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUTR_P_IIPObj_Building - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUTR_P_Obj_Building - "[xkod]":"[Obiekt Gry]"
+BUTR_P_Obj_Building - `"[xkod]":"[Obiekt Gry]"`
 
-BUTR_P_IIPObj_Prop - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUTR_P_IIPObj_Prop - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUTR_P_Obj_Prop - "[xkod]":"[Obiekt Gry]"
+BUTR_P_Obj_Prop - `"[xkod]":"[Obiekt Gry]"`
 
 
 **BUUO_L**
@@ -360,13 +368,13 @@ Wczytuje obiekty gry typu "NetInfo" oraz "PropInfo"
 
 Słowniki:
 
-BUUO_L_IIPObj_Net - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUUO_L_IIPObj_Net - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUUO_L_Obj_Net - "[xkod]":"[Obiekt Gry]"
+BUUO_L_Obj_Net - `"[xkod]":"[Obiekt Gry]"`
 
-BUUO_L_IIPObjSize_Prop - "[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+BUUO_L_IIPObjSize_Prop - `"[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
-BUUO_L_ObjSize_Prop - "[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+BUUO_L_ObjSize_Prop - `"[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
 Opis struktury -> BUHD_L
 
@@ -377,13 +385,13 @@ Wczytuje obiekty gry typu "BuildingInfo" oraz "PropInfo"
 
 Słowniki:
 
-BUWT_A_IIPObj_Building - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUWT_A_IIPObj_Building - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUWT_A_Obj_Building - "[xkod]":"[Obiekt Gry]"
+BUWT_A_Obj_Building - `"[xkod]":"[Obiekt Gry]"`
 
-BUWT_A_IIPObj_Prop - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUWT_A_IIPObj_Prop - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUWT_A_Obj_Prop - "[xkod]":"[Obiekt Gry]"
+BUWT_A_Obj_Prop - `"[xkod]":"[Obiekt Gry]"`
 
 
 **BUWT_P**
@@ -392,13 +400,13 @@ Wczytuje obiekty gry typu "BuildingInfo" oraz "PropInfo"
 
 Słowniki:
 
-BUWT_P_IIPObj_Building - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUWT_P_IIPObj_Building - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUWT_P_Obj_Building - "[xkod]":"[Obiekt Gry]"
+BUWT_P_Obj_Building - `"[xkod]":"[Obiekt Gry]"`
 
-BUWT_P_IIPObj_Prop - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUWT_P_IIPObj_Prop - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUWT_P_Obj_Prop - "[xkod]":"[Obiekt Gry]"
+BUWT_P_Obj_Prop - `"[xkod]":"[Obiekt Gry]"`
 
 
 **BUZT_A**
@@ -407,9 +415,9 @@ Wczytuje jedynie obiekty gry typu "BuildingInfo"
 
 Słowniki:
 
-BUZT_A_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUZT_A_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUZT_A_Obj - "[xkod]":"[Obiekt Gry]"
+BUZT_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **BUZT_P**
@@ -418,13 +426,13 @@ Wczytuje obiekty gry typu "BuildingInfo" oraz "PropInfo"
 
 Słowniki:
 
-BUZT_P_IIPObj_Building - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUZT_P_IIPObj_Building - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUZT_P_Obj_Building - "[xkod]":"[Obiekt Gry]"
+BUZT_P_Obj_Building - `"[xkod]":"[Obiekt Gry]"`
 
-BUZT_P_IIPObj_Prop - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+BUZT_P_IIPObj_Prop - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-BUZT_P_Obj_Prop - "[xkod]":"[Obiekt Gry]"
+BUZT_P_Obj_Prop - `"[xkod]":"[Obiekt Gry]"`
 
 
 **OIKM_A**
@@ -433,13 +441,13 @@ Wczytuje obiekty gry typu "BuildingInfo" oraz "PropInfo"
 
 Słowniki:
 
-OIKM_A_IIPObj_Building - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIKM_A_IIPObj_Building - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIKM_A_Obj_Building - "[xkod]":"[Obiekt Gry]"
+OIKM_A_Obj_Building - `"[xkod]":"[Obiekt Gry]"`
 
-OIKM_A_IIPObj_Prop - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIKM_A_IIPObj_Prop - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIKM_A_Obj_Prop - "[xkod]":"[Obiekt Gry]"
+OIKM_A_Obj_Prop - `"[xkod]":"[Obiekt Gry]"`
 
 
 **OIKM_L**
@@ -448,13 +456,13 @@ Wczytuje obiekty gry typu "NetInfo" oraz "PropInfo"
 
 Słowniki:
 
-OIKM_L_IIPObj_Net - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIKM_L_IIPObj_Net - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIKM_L_Obj_Net - "[xkod]":"[Obiekt Gry]"
+OIKM_L_Obj_Net - `"[xkod]":"[Obiekt Gry]"`
 
-OIKM_L_IIPObjSize_Prop - "[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+OIKM_L_IIPObjSize_Prop - `"[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
-OIKM_L_ObjSize_Prop - "[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+OIKM_L_ObjSize_Prop - `"[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
 Opis struktury -> BUHD_L
 
@@ -465,13 +473,13 @@ Wczytuje obiekty gry typu "BuildingInfo" oraz "PropInfo"
 
 Słowniki:
 
-OIKM_P_IIPObj_Building - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIKM_P_IIPObj_Building - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIKM_P_Obj_Building - "[xkod]":"[Obiekt Gry]"
+OIKM_P_Obj_Building - `"[xkod]":"[Obiekt Gry]"`
 
-OIKM_P_IIPObj_Prop - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIKM_P_IIPObj_Prop - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIKM_P_Obj_Prop - "[xkod]":"[Obiekt Gry]"
+OIKM_P_Obj_Prop - `"[xkod]":"[Obiekt Gry]"`
 
 
 **OIMK_A**
@@ -480,7 +488,7 @@ Tworzy źródła wody na terenach mokradeł w siatce 100m
 
 Lista:
 
-OIMK_A_FlowInOut - [[flow],[outputRate],[inputRate]]
+OIMK_A_FlowInOut - `[[flow],[outputRate],[inputRate]]`
 
 Lista trzech liczb całkowitych opisujących parametry "flow", "outputRate" i "inputRate" pojedynczego źródła.
 
@@ -491,13 +499,13 @@ Wczytuje obiekty gry typu "BuildingInfo" oraz "PropInfo"
 
 Słowniki:
 
-OIOR_A_IIPObj_Building - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIOR_A_IIPObj_Building - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIOR_A_Obj_Building - "[xkod]":"[Obiekt Gry]"
+OIOR_A_Obj_Building - `"[xkod]":"[Obiekt Gry]"`
 
-OIOR_A_IIPObj_Prop - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIOR_A_IIPObj_Prop - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIOR_A_Obj_Prop - "[xkod]":"[Obiekt Gry]"
+OIOR_A_Obj_Prop - `"[xkod]":"[Obiekt Gry]"`
 
 
 **OIOR_L**
@@ -506,13 +514,13 @@ Wczytuje obiekty gry typu "NetInfo" oraz "PropInfo"
 
 Słowniki:
 
-OIOR_L_IIPObj_Net - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIOR_L_IIPObj_Net - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIOR_L_Obj_Net - "[xkod]":"[Obiekt Gry]"
+OIOR_L_Obj_Net - `"[xkod]":"[Obiekt Gry]"`
 
-OIOR_L_IIPObjSize_Prop - "[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+OIOR_L_IIPObjSize_Prop - `"[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
-OIOR_L_ObjSize_Prop - "[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+OIOR_L_ObjSize_Prop - `"[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
 Opis struktury -> BUHD_L
 
@@ -523,13 +531,13 @@ Wczytuje obiekty gry typu "BuildingInfo" oraz "PropInfo"
 
 Słowniki:
 
-OIOR_P_IIPObj_Building - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIOR_P_IIPObj_Building - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIOR_P_Obj_Building - "[xkod]":"[Obiekt Gry]"
+OIOR_P_Obj_Building - `"[xkod]":"[Obiekt Gry]"`
 
-OIOR_P_IIPObj_Prop - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIOR_P_IIPObj_Prop - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIOR_P_Obj_Prop - "[xkod]":"[Obiekt Gry]"
+OIOR_P_Obj_Prop - `"[xkod]":"[Obiekt Gry]"`
 
 
 **OIPR_L**
@@ -538,17 +546,17 @@ Wczytuje obiekty gry typu "NetInfo", "PropInfo" oraz "TreeInfo"
 
 Słowniki:
 
-OIOR_L_IIPObj_Net - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIOR_L_IIPObj_Net - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIOR_L_Obj_Net - "[xkod]":"[Obiekt Gry]"
+OIOR_L_Obj_Net - `"[xkod]":"[Obiekt Gry]"`
 
-OIOR_L_IIPObjSize_Prop - "[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+OIOR_L_IIPObjSize_Prop - `"[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
-OIOR_L_ObjSize_Prop - "[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+OIOR_L_ObjSize_Prop - `"[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
-OIOR_L_IIPObjSize_Tree - "[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+OIOR_L_IIPObjSize_Tree - `"[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
-OIOR_L_ObjSize_Tree - "[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}
+OIOR_L_ObjSize_Tree - `"[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Długość Obiektu]"}`
 
 Opis struktury -> BUHD_L
 W tym przypadku wielkość obiektu może opisywać też odstęp między drzewami
@@ -560,21 +568,21 @@ Względnie skomplikowana klasa, wczytuje obiekty gry typu "BuildingInfo", "PropI
 
 Słowniki:
 
-OIPR_P_IIPObj_Building - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIPR_P_IIPObj_Building - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIPR_P_Obj_Building - "[xkod]":"[Obiekt Gry]"
+OIPR_P_Obj_Building - `"[xkod]":"[Obiekt Gry]"`
 
-OIPR_P_IIPObj_Prop - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIPR_P_IIPObj_Prop - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIPR_P_Obj_Prop - "[xkod]":"[Obiekt Gry]"
+OIPR_P_Obj_Prop - `"[xkod]":"[Obiekt Gry]"`
 
-OIPR_P_IIPObj_Tree - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OIPR_P_IIPObj_Tree - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OIPR_P_Obj_Tree - "[xkod]":"[Obiekt Gry]"
+OIPR_P_Obj_Tree - `"[xkod]":"[Obiekt Gry]"`
 
-OIPR_P_IIPFlowInOut - "[Identyfikator Informacji Przestrzennej]":[[flow],[outputRate],[inputRate]]
+OIPR_P_IIPFlowInOut - `"[Identyfikator Informacji Przestrzennej]":[[flow],[outputRate],[inputRate]]`
 
-OIPR_P_ObjFlowInOut - "[xkod]":[[flow],[outputRate],[inputRate]]
+OIPR_P_ObjFlowInOut - `"[xkod]":[[flow],[outputRate],[inputRate]]`
 
 Opis struktury z "FlowInOut" -> OIMK_A
 
@@ -585,9 +593,9 @@ Wczytuje jedynie obiekty gry typu "TreeInfo"
 
 Słowniki:
 
-OISZ_A_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+OISZ_A_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-OISZ_A_Obj - "[xkod]":"[Obiekt Gry]"
+OISZ_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **PTGN_A**
@@ -596,9 +604,9 @@ Wczytuje jedynie obiekty gry typu "Resource"
 
 Słowniki:
 
-PTGN_A_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+PTGN_A_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-PTGN_A_Obj - "[xkod]":"[Obiekt Gry]"
+PTGN_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **PTLZ_A**
@@ -607,13 +615,13 @@ Wczytuje jedynie obiekty gry typu "TreeInfo"
 
 Słowniki:
 
-PTLZ_A_IIPObj - (cały las będzie reprezentowany identycznym drzewem) "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+PTLZ_A_IIPObj - (cały np. las będzie reprezentowany identycznym drzewem) `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-PTLZ_A_SpeciesObj - "[Skrót Gatunku z BDOT10k]":"[Obiekt Gry]"
+PTLZ_A_SpeciesObj - `"[Skrót Gatunku z BDOT10k]":"[Obiekt Gry]"`
 
-PTLZ_A_Obj - "[xkod]":"[Obiekt Gry]"
+PTLZ_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
-PTLZ_A_GridSize - "[xkod]":[Odstęp (jako liczba zmiennoprzecinkowa np. 30.0)]
+PTLZ_A_GridSize - `"[xkod]":[Odstęp (jako liczba zmiennoprzecinkowa np. 30.0)]`
 
 Ostatni słownik pozwala na ustalenie rozstawu pomiędzy drzewami zależnie od tego czy jest to las (PTLZ01), zagajnik (PTLZ02) czy zadrzewienie (PTLZ03).
 
@@ -623,9 +631,9 @@ Ostatni słownik pozwala na ustalenie rozstawu pomiędzy drzewami zależnie od t
 Wczytuje obiekty typu "PropInfo" na siatce o rozstawie 12m.
 Średnie rozwiązanie wymaga poprawek, lub przynajmniej przekazania kontroli nad oczkiem siatki.
 
-PTNZ_A_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+PTNZ_A_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-PTNZ_A_Obj - "[xkod]":"[Obiekt Gry]"
+PTNZ_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **PTPL_A**
@@ -635,9 +643,9 @@ Nie działa idealnie, nadal to tylko półśrodek który "maluje" place
 
 Słowniki:
 
-PTGN_A_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+PTGN_A_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-PTGN_A_Obj - "[xkod]":"[Obiekt Gry]"
+PTGN_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **PTRK_A**
@@ -646,9 +654,9 @@ Wczytuje jedynie obiekty gry typu "TreeInfo" na siatce 15m
 
 Słowniki:
 
-PTRK_A_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+PTRK_A_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-PTRK_A_Obj - "[xkod]":"[Obiekt Gry]"
+PTRK_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **PTSO_A**
@@ -657,9 +665,9 @@ Wczytuje jedynie obiekty gry typu "BuildingInfo"
 
 Słowniki:
 
-PTSO_A_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+PTSO_A_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-PTSO_A_Obj - "[xkod]":"[Obiekt Gry]"
+PTSO_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **PTTR_A**
@@ -669,9 +677,9 @@ Obecnie nie wczytuje trawy, jako że jest ona domyślnym terenem w grze, a jedyn
 
 Słowniki:
 
-PTTR_A_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+PTTR_A_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-PTTR_A_Obj - "[xkod]":"[Obiekt Gry]"
+PTTR_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **PTUT_A**
@@ -680,25 +688,25 @@ Kolejna względnie skomplikowana klasa, odpowiada za wczytywanie obiektów typu 
 
 Słowniki:
 
-PTUT_A_IIPObj_Building - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+PTUT_A_IIPObj_Building - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-PTUT_A_Obj_Building - "[xkod]":"[Obiekt Gry]"
+PTUT_A_Obj_Building - `"[xkod]":"[Obiekt Gry]"`
 
-PTUT_A_IIPObj_Prop - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+PTUT_A_IIPObj_Prop - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-PTUT_A_Obj_Prop - "[xkod]":"[Obiekt Gry]"
+PTUT_A_Obj_Prop - `"[xkod]":"[Obiekt Gry]"`
 
-PTUT_A_IIPObj_PropGridSize - "[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Wielkość Oczka Siatki]"}
+PTUT_A_IIPObj_PropGridSize - `"[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Wielkość Oczka Siatki]"}`
 
-PTUT_A_SpeciesObj_PropGridSize - "[Skrót Gatunku z BDOT10k]":{"Item1":"[Obiekt Gry]","Item2":"[Wielkość Oczka Siatki]"}
+PTUT_A_SpeciesObj_PropGridSize - `"[Skrót Gatunku z BDOT10k]":{"Item1":"[Obiekt Gry]","Item2":"[Wielkość Oczka Siatki]"}`
 
-PTUT_A_Obj_PropGridSize - "[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Wielkość Oczka Siatki]"}
+PTUT_A_Obj_PropGridSize - `"[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Wielkość Oczka Siatki]"}`
 
-PTUT_A_IIPObj_TreeGridSize - "[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Wielkość Oczka Siatki]"}
+PTUT_A_IIPObj_TreeGridSize - `"[Identyfikator Informacji Przestrzennej]":{"Item1":"[Obiekt Gry]","Item2":"[Wielkość Oczka Siatki]"}`
 
-PTUT_A_SpeciesObj_TreeGridSize - "[Skrót Gatunku z BDOT10k]":{"Item1":"[Obiekt Gry]","Item2":"[Wielkość Oczka Siatki]"}
+PTUT_A_SpeciesObj_TreeGridSize - `"[Skrót Gatunku z BDOT10k]":{"Item1":"[Obiekt Gry]","Item2":"[Wielkość Oczka Siatki]"}`
 
-PTUT_A_Obj_TreeGridSize - "[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Wielkość Oczka Siatki]"}
+PTUT_A_Obj_TreeGridSize - `"[xkod]":{"Item1":"[Obiekt Gry]","Item2":"[Wielkość Oczka Siatki]"}`
 
 
 **PTWP_A**
@@ -707,7 +715,7 @@ Tworzy źródła wody na terenach wód powierzchniowych w siatce 25m
 
 Lista:
 
-PTWP_A_FlowInOut - [[flow],[outputRate],[inputRate]]
+PTWP_A_FlowInOut - `[[flow],[outputRate],[inputRate]]`
 
 Opis struktury -> OIMK_A
 
@@ -718,9 +726,9 @@ Wczytuje jedynie obiekty gry typu "Resource"
 
 Słowniki:
 
-PTWZ_A_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+PTWZ_A_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-PTWZ_A_Obj - "[xkod]":"[Obiekt Gry]"
+PTWZ_A_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **SKJZ_L**
@@ -729,11 +737,11 @@ Wczytuje jedynie obiekty gry typu "NetInfo"
 
 Słowniki:
 
-SKJZ_L_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+SKJZ_L_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-SKJZ_L_MKDObj - "[Liczba Pasów]":{"[Skrót Materiał Nawierzchni]":"[Obiekt Gry]"}
+SKJZ_L_MKDObj - `"[Liczba Pasów]":{"[Skrót Materiał Nawierzchni]":"[Obiekt Gry]"}`
 
-SKJZ_L_Obj - "[xkod]":"[Obiekt Gry]"
+SKJZ_L_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 Jako że w grze nie interesuje nas zbytnio sama kategoria drogi, to właśnie za pomocą liczby pasów i materiału nawierzchni jesteśmy w stanie dość dobrze określić obiekt w grze.
 
@@ -744,11 +752,11 @@ Wczytuje jedynie obiekty gry typu "NetInfo"
 
 Słowniki:
 
-SKRP_L_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+SKRP_L_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-SKRP_L_BikesPavement - słownik w słowniku "[Skrót Dopuszczalny Ruch Rowerowy?]":{"[Skrót Materiał Nawierzchni]":"[Obiekt Gry]"}
+SKRP_L_BikesPavement - słownik w słowniku `"[Skrót Dopuszczalny Ruch Rowerowy?]":{"[Skrót Materiał Nawierzchni]":"[Obiekt Gry]"}`
 
-SKRP_L_Obj - "[xkod]":"[Obiekt Gry]"
+SKRP_L_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 Przed pozbyciem się rzeczy z dodatków w słowniku tym znajdowały się też ścieżki rowerowe.
 
@@ -759,9 +767,9 @@ Wczytuje jedynie obiekty gry typu "NetInfo"
 
 Słowniki:
 
-SKTR_L_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+SKTR_L_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-SKTR_L_Obj - "[xkod]":"[Obiekt Gry]"
+SKTR_L_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 Nie testowano
 
@@ -772,9 +780,9 @@ Wczytuje jedynie obiekty gry typu "NetInfo"
 
 Słowniki:
 
-SULN_L_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+SULN_L_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-SULN_L_Obj - "[xkod]":"[Obiekt Gry]"
+SULN_L_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 Obecnie wczytywane są jedynie linie wysokiego i najwyższego napięcia
 
@@ -785,9 +793,9 @@ Wczytuje jedynie obiekty gry typu "NetInfo"
 
 Słowniki:
 
-SUPR_L_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+SUPR_L_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-SUPR_L_Obj - "[xkod]":"[Obiekt Gry]"
+SUPR_L_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 **SWKN_L**
@@ -796,9 +804,9 @@ Wczytuje jedynie obiekty gry typu "NetInfo"
 
 Słowniki:
 
-SWKN_L_IIPObj - "[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"
+SWKN_L_IIPObj - `"[Identyfikator Informacji Przestrzennej]":"[Obiekt Gry]"`
 
-SWKN_L_Obj - "[xkod]":"[Obiekt Gry]"
+SWKN_L_Obj - `"[xkod]":"[Obiekt Gry]"`
 
 
 ### 4.2 Obracanie obiektów
@@ -822,4 +830,4 @@ Większość klas importowana jest za pomocą jednego lub dwóch rodzajów obiek
 Może to stwarzać problemy przy większych zmianach w importowanych obiektach np. gdybyśmy chcieli wstawić obiekt liniowy za budynek.
 
 
-### 4.4 Obecny model (wszystkie przypisane obiekty) [to do]
+### 4.4 Obecny model (wszystkie przypisane obiekty z wyjaśnieniami) [to do]
