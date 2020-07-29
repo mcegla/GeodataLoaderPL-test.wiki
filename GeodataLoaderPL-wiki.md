@@ -128,7 +128,7 @@ Obecnie część obiektów została zamieniona lub usunięta tak by modyfikacja 
 ### 3.1 Dostosowywanie importowanych modeli na przykładzie budynków z klasy BUBD(_A):
 
 By móc zmieniać obiekty wczytywane przez modyfikację, trzeba najpierw wygenerować plik z ustawieniami - uruchomić modyfikację.
-Plik z ustawieniami (GMLParserPL.json) powinien pojawić się w folderze 'C:\Users\<UserName>\AppData\Local\Colossal Order\Cities_Skylines'
+Plik z ustawieniami (GMLParserPL.json) powinien pojawić się w folderze `C:\Users\<UserName>\AppData\Local\Colossal Order\Cities_Skylines`
 Do jego edycji wystarczy nawet notatnik, ale polecam coś z formatowaniem plików .json np. https://jsonformatter.org/json-editor gdyż w notatniku wygląda to jakoś tak:
 
 
