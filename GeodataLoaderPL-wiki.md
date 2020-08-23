@@ -12,7 +12,14 @@ Jako, że jest to baza danych jej wygląd będzie zależał od tego jakie znaczk
 
 Jak położyć swoje łapki na BDOT10k?
 
-[to do]
+GUGIK wyjaśnia samo pobieranie danych tutaj:
+https://www.youtube.com/watch?v=7VsYSZxEkqE
+
+BDOT10k jest pobierany w arkuszach zawierających całe powiaty.
+W naszym przypadku będziemy potrzebowali danych z jednego powiatu, niestety modyfikacja nie łączy narazie danych z kilku różnych powiatów lub może inaczej z kilku oddzielnych plików zawierających dane z tych samych klas BDOT10k. 
+
+Dane BDOT10k do pobrania na geoportalu (PRG właczony dla łatwiejszej identyfikacji powiatów):
+[[/img/geoportalBDOTdata.png|countys BDOT10k data from geoprotal.gov.pl]]
 
 Pliki .xml(gml) dla całego powiatu to max kilkaset MB.
 Pełny bardzo dokładny opis BDOT10k można znaleźć tu: https://isap.sejm.gov.pl/isap.nsf/download.xsp/WDU20112791642/O/D20111642-02.pdf
@@ -33,7 +40,12 @@ Zaś w obrazkowej:
 
 Jak położyć swoje łapki na NMT?
 
-[to do]
+Podstawowa metoda pobierania zostaje taka sama jak w przypadku BDOT10k.
+
+Niestety NMT pobierany jest w arkuszach o bokach dł. ponad 2km więc by uzupełnić pełen obszar w grze bedziemy potrzebowali kwadratu min. 8x8 arkuszy.
+
+Dane NMT do pobrania na geoportalu (można włączyć PRG dla łatwiejszej identyfikacji obszaru):
+[[/img/geoportalNMTdata.png|NMT data from geoprotal.gov.pl]] 
 
 Uwaga pliki .asc są dość duże, dla całego obszaru gry może to być nawet kilka GB.
 Jest to lekka przesada, jako że gra przez swoje ograniczenia nigdy nie wykorzysta go w pełni. 
